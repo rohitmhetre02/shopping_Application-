@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cart - Shopping Cart</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./script.js" defer></script>
+</head>
+<body>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <header class="navbar">
+    <div class="brand">Shopping Cart</div>
+
+    <nav class="nav-links">
+      <a href="../shop/index.html">Home</a>
+      <a href="../login/login.html">Login</a>
+      <a href="../signup/index.html">Signup</a>
+      <a href="./index.html">My Cart</a>
+      <a href="../profile/index.html">Profile</a>
+    </nav>
+  </header>
+
+  <h1 class="page-title">My Cart</h1>
+
+  <main class="cart-container">
+
+    <section class="products-grid" id="cart-items">
+    </section>
+    <aside class="checkout-sidebar">
+      <h2 class="checkout-title">Checkout List</h2>
+
+      <div class="checkout-list" id="checkout-list">
+      </div>
+
+      <hr class="divider" />
+
+      <div class="checkout-total">
+        <span>Total</span>
+        <span id="cart-total">$0.00</span>
+      </div>
+
+      <hr class="divider" />
+
+      <button class="checkout-btn" id="checkout-btn">
+        Click To Checkout
+      </button>
+    </aside>
+
+  </main>
+
+</body>
+</html>

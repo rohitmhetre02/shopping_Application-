@@ -1,0 +1,92 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+/* Heading */
+h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+    color: #000;
+}
+
+/* Input Fields */
+input {
+    width: 350px;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #000;
+}
+
+/* Signup Button */
+button {
+    width: 350px;
+    padding: 13px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #333;
+}
+
+/* Messages */
+#error {
+    color: red;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+#success {
+    color: green;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* Login Link */
+p:last-of-type {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+a {
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+    input,
+    button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - MeShop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #000;
+    }
+
+    .navbar {
+      background: #000;
+      color: #fff;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .page-title {
+      text-align: center;
+      margin: 35px 0;
+      font-size: 36px;
+    }
+
+    .profile-container {
+      max-width: 750px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+
+    .profile-card {
+      background: white;
+      padding: 30px;
+      border: 1px solid #ddd;
+      margin-bottom: 25px;
+    }
+
+    .profile-heading {
+      font-size: 22px;
+      margin-bottom: 25px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 15px;
+    }
+
+    .profile-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .info-item label {
+      display: block;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .info-item p {
+      font-size: 17px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #aaa;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: #000;
+    }
+
+    .update-btn {
+      width: 100%;
+      padding: 14px;
+      background: #000;
+      color: white;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .update-btn:hover {
+      background: #333;
+    }
+
+    .message {
+      margin-top: 15px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+
+    .logout-btn {
+      background: #fff;
+      color: #000;
+      border: 1px solid #000;
+      padding: 12px 25px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .logout-btn:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    .logout-container {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .profile-info {
+        grid-template-columns: 1fr;
+      }
+
+      .page-title {
+        font-size: 28px;
+      }
+
+      .profile-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="brand">MeShop</div>
+
+    <nav class="nav-links">
+      <a href="../shop/index.html">Home</a>
+      <a href="../shop/index.html">Shop</a>
+      <a href="../cart/index.html">My Cart</a>
+      <a href="./index.html">Profile</a>
+    </nav>
+  </header>
+
+  <h1 class="page-title">My Profile</h1>
+
+  <main class="profile-container">
+
+    <!-- User Information -->
+    <section class="profile-card">
+
+      <h2 class="profile-heading">Personal Information</h2>
+
+      <div class="profile-info">
+
+        <div class="info-item">
+          <label>First Name</label>
+          <p id="fname">-</p>
+        </div>
+
+        <div class="info-item">
+          <label>Last Name</label>
+          <p id="lname">-</p>
+        </div>
+
+        <div class="info-item">
+          <label>Email Address</label>
+          <p id="email">-</p>
+        </div>
+
+        <div class="info-item">
+          <label>Account Created</label>
+          <p id="createdAt">-</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Change Password -->
+    <section class="profile-card">
+
+      <h2 class="profile-heading">Change Password</h2>
+
+      <form id="passwordForm">
+
+        <div class="form-group">
+          <label for="oldPassword">Old Password</label>
+          <input
+            type="password"
+            id="oldPassword"
+            placeholder="Enter your old password"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input
+            type="password"
+            id="newPassword"
+            placeholder="Enter your new password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Re-enter New Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Re-enter your new password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <button type="submit" class="update-btn">
+          Update Password
+        </button>
+
+        <p id="message" class="message"></p>
+
+      </form>
+
+    </section>
+
+    <!-- Logout -->
+    <div class="logout-container">
+      <button class="logout-btn" id="logoutBtn">
+        Logout
+      </button>
+    </div>
+
+  </main>
+
+  <script src="./script.js"></script>
+
+</body>
+</html>
